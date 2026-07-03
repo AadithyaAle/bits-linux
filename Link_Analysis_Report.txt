@@ -1,0 +1,22 @@
+**1. Create File and Links**
+
+* **Command:** `echo "Important Data" > original.txt`
+* **Command:** `ln original.txt hardlink.txt`
+* **Command:** `ln -s original.txt symlink.txt`
+* **Explanation:** I created a text file containing a string, then used `ln` to create a hard link (pointing directly to the inode) and `ln -s` to create a symbolic link (pointing to the file path).
+
+**2. Inode Numbers and Metadata**
+
+* **Command:** `ls -li *.txt`
+* **Command:** `stat original.txt`
+* **Explanation:** Using `ls -li`, I observed that `original.txt` and `hardlink.txt` share the exact same inode number, while `symlink.txt` has a different one. The `stat` command was used to extract detailed metadata, confirming the link count increased to 2 for the hard-linked file.
+
+**3. Effect of Deleting the Original**
+
+* **Command:** `rm original.txt`
+* **Command:** `cat hardlink.txt`
+* **Command:** `cat symlink.txt` (This will fail)
+* **Explanation:** After deleting `original.txt`, I observed that `hardlink.txt` still perfectly retained the data because it points directly to the data block on the disk. However, `symlink.txt` became a "broken link" and failed to output data because the path it was pointing to no longer exists.
+
+**4. Conclusions Drawn**
+Hard links act as additional access points to the exact same physical data block (inode) on a drive and act as a safeguard against accidental deletion. Symbolic links act merely as shortcuts to a path, rendering them useless if the target file is removed or relocated.

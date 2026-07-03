@@ -1,0 +1,19 @@
+**1. Directory Structure Created**
+
+* **Command:** `mkdir -p secure_workspace/project_docs && touch secure_workspace/project_docs/data.txt`
+* **Explanation:** I utilized `mkdir -p` to create a parent directory and a nested subdirectory simultaneously, followed by `touch` to create an empty project file inside it.
+
+**2 & 3. File Permissions and Ownership (Before & After)**
+
+* **Command (Before):** `ls -l secure_workspace/project_docs/data.txt`
+* **Command (Modify):** `chmod 700 secure_workspace && chmod 600 secure_workspace/project_docs/data.txt`
+* **Command (After):** `ls -l secure_workspace/project_docs/data.txt`
+* **Explanation:** Initially, the file had default permissions based on the system umask. I used `chmod 700` on the directory (owner read/write/execute) and `chmod 600` on the file (owner read/write only) to strip all access from groups and other users, ensuring strict confidentiality. The `ls -l` command confirms the owner remains the current user but the permission string has been updated.
+
+**4. Umask Value Used**
+
+* **Command:** `umask`
+* **Explanation:** I executed `umask` to check the system's default permission mask. This value determines which permissions are automatically stripped away when a new file or directory is created.
+
+**5. Explanation of Protection**
+By setting the directory permissions to `700`, I ensured that only the owner can enter the directory or view its contents. Setting the specific file to `600` guarantees that even if a user bypasses directory restrictions, they cannot read or modify the project data unless they are the file's explicit owner.

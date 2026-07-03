@@ -1,0 +1,18 @@
+**1 & 2. Open Files & File Descriptors**
+
+* **Command:** `lsof -u $(whoami) | head -n 15`
+* **Explanation:** I used the `lsof` (list open files) command filtered by my username to view all files currently accessed by my processes. The output reveals the command names, PIDs, and file descriptors (like `cwd`, `rtd`, `txt`) showing how the OS tracks file usage.
+
+**3. Output and Error Redirection**
+
+* **Command:** `ls -l non_existent_file > standard_output.txt 2> error_output.txt`
+* **Command:** `cat error_output.txt`
+* **Explanation:** I executed a command designed to fail and redirected standard output (file descriptor 1) to one file using `>`, and standard error (file descriptor 2) to another using `2>`. Observing `error_output.txt` confirmed that Linux separates error streams from standard data streams.
+
+**4. Resource Limits**
+
+* **Command:** `ulimit -n`
+* **Explanation:** I ran `ulimit -n` to check the maximum number of open file descriptors allowed for my user session. This is a critical metric for troubleshooting applications that handle heavy I/O and might crash if they exceed this limit.
+
+**5. Explanation of Linux File I/O**
+Linux manages I/O by treating nearly everything—including hardware devices and directories—as a file. When a process opens a file, the kernel assigns it a non-negative integer called a file descriptor (0 for stdin, 1 for stdout, 2 for stderr), which acts as a reference for all subsequent read/write operations until the file is closed.

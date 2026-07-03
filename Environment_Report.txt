@@ -1,0 +1,25 @@
+**1. Username and Groups**
+
+* **Command:** `whoami && groups`
+* **Explanation:** I executed `whoami` to output the current logged-in user and `groups` to display all the user groups my account belongs to. This verifies my identity and permission levels within the system.
+
+**2. Current Shell**
+
+* **Command:** `echo $SHELL`
+* **Explanation:** I used the `echo` command to print the `$SHELL` environment variable. This confirms whether I am operating in bash, zsh, or another command-line interpreter.
+
+**3. Current Working Directory**
+
+* **Command:** `pwd`
+* **Explanation:** The `pwd` (print working directory) command was used to display the absolute path of my current location in the file system.
+
+**4. List of Files and Directories**
+
+* **Command:** `ls -la`
+* **Explanation:** I ran `ls -la` to list all contents of the current directory, including hidden files (starting with a dot) and their detailed permissions, ownership, and size information.
+
+**5. Network Connectivity**
+
+* **Command:** `ping -c 4 8.8.8.8`
+* **Explanation:** I used the `ping` command to send 4 ICMP echo request packets to Google's public DNS server. The successful replies confirm that the local machine has active external network connectivity.
+

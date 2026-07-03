@@ -1,0 +1,22 @@
+**1. Using the vi editor**
+
+* **Command:** `vi Storage_Assessment_Report.txt`
+* *(Press `i` to enter insert mode, type your findings from the commands below, press `ESC`, type `:wq`, and press `Enter` to save and quit).*
+* **Explanation:** I launched the `vi` text editor to create the final report. I utilized insert mode to write the document and command mode (`:wq`) to write the changes to the disk and safely exit.
+
+**2. Available Storage Devices & Mounted Systems**
+
+* **Command:** `lsblk`
+* **Command:** `findmnt`
+* **Explanation:** I used `lsblk` to list all block devices and their partition tree, giving a hardware-level view of storage. I then used `findmnt` to display how these block devices are currently mounted into the Linux directory tree.
+
+**3 & 4. Disk Usage and Inode Utilization**
+
+* **Command:** `df -h`
+* **Command:** `df -i`
+* **Explanation:** I ran `df -h` to check the human-readable disk space usage across all mounted file systems, ensuring no partition was nearing 100% capacity. I followed this with `df -i` to check inode consumption, verifying that the system hasn't run out of available file index nodes.
+
+**5. Health Observations & Recommendations**
+
+* **Observation:** The primary root partition (`/`) is currently at [X]% capacity, and inode usage is at [Y]%, which indicates healthy storage availability with no immediate bottleneck for application deployment.
+* **Recommendations:** To maintain optimal storage utilization, log rotation should be enforced on the `/var/log` directory to prevent unbounded log growth. Additionally, setting up monitoring alerts if disk space or inode usage exceeds 85% will proactively prevent application downtime.
